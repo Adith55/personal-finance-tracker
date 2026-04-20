@@ -1,0 +1,71 @@
+/* =========================================================
+   Personal Finance Tracker — Custom Styles
+   ========================================================= */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+main {
+    flex: 1;
+}
+
+/* Cards */
+.card {
+    border-radius: 0.75rem;
+    border: none;
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Navbar */
+.navbar-brand {
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+}
+
+/* Stat cards */
+.card.bg-success,
+.card.bg-danger,
+.card.bg-primary,
+.card.bg-warning {
+    border-radius: 0.75rem;
+}
+
+/* Tables */
+.table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+}
+
+/* Badges */
+.badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 0.6rem;
+    border-left: 4px solid currentColor;
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Chart containers */
+canvas {
+    max-height: 280px;
+}

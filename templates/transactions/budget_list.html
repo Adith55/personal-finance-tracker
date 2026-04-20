@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Budgets — Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Budget Form -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header fw-semibold"><i class="bi bi-plus-circle me-2"></i>Set Budget Limit</div>
+            <div class="card-body">
+                <form method="post" action="{% url 'transactions:budget_create' %}" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+                        {% if field.field.widget.input_type == "select" %}
+                        <select name="{{ field.html_name }}" id="{{ field.id_for_label }}" class="form-select">
+                            {% for val, label in field.field.choices %}
+                            <option value="{{ val }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                        {% else %}
+                        <input
+                            type="{{ field.field.widget.input_type }}"
+                            name="{{ field.html_name }}"
+                            id="{{ field.id_for_label }}"
+                            class="form-control {% if field.errors %}is-invalid{% endif %}"
+                            {% for attr, val in field.field.widget.attrs.items %}{{ attr }}="{{ val }}"{% endfor %}
+                        />
+                        {% endif %}
+                        {% for error in field.errors %}
+                        <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary w-100">Save Budget</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Existing Budgets -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header fw-semibold"><i class="bi bi-wallet2 me-2"></i>Monthly Budget Limits</div>
+            <div class="card-body p-0">
+                {% if budgets %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr><th>Category</th><th>Monthly Limit</th><th class="text-end">Actions</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for budget in budgets %}
+                            <tr>
+                                <td><span class="badge bg-secondary">{{ budget.get_category_display }}</span></td>
+                                <td class="fw-semibold text-primary">${{ budget.monthly_limit }}</td>
+                                <td class="text-end">
+                                    <a href="{% url 'transactions:budget_delete' budget.pk %}" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-wallet fs-1"></i>
+                    <p class="mt-2">No budgets set yet. Use the form to add limits.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
