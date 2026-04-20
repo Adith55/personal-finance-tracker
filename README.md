@@ -1,4 +1,4 @@
-# 💰 Personal Finance Tracker with Insights
+#  Personal Finance Tracker with Insights
 
 A production-ready Django web application for tracking personal income and expenses,
 with a Pandas-powered analytics engine, interactive Chart.js dashboards, and a full REST API.
@@ -18,7 +18,7 @@ with a Pandas-powered analytics engine, interactive Chart.js dashboards, and a f
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 expense_tracker/
@@ -65,7 +65,7 @@ expense_tracker/
 
 ---
 
-## 🚀 Setup Instructions
+## Setup Instructions
 
 ### 1. Clone the repository
 ```bash
@@ -126,7 +126,7 @@ Visit **http://127.0.0.1:8000** — you'll be redirected to the dashboard.
 
 ---
 
-## 🌐 Pages & Routes
+##  Pages & Routes
 
 | URL                              | Description                        |
 |----------------------------------|------------------------------------|
@@ -143,7 +143,7 @@ Visit **http://127.0.0.1:8000** — you'll be redirected to the dashboard.
 
 ---
 
-## 🔌 REST API Endpoints
+##  REST API Endpoints
 
 All API endpoints require session authentication (`/users/login/` first).
 
@@ -167,7 +167,7 @@ All API endpoints require session authentication (`/users/login/` first).
 
 ---
 
-## 📊 Insights Engine
+##  Insights Engine
 
 The `/api/insights/` endpoint (and dashboard) uses **Pandas** to compute:
 
@@ -184,7 +184,7 @@ The `/api/insights/` endpoint (and dashboard) uses **Pandas** to compute:
 
 ---
 
-## 🐘 Switch to PostgreSQL (Production)
+## Switch to PostgreSQL (Production)
 
 1. Install psycopg2: `pip install psycopg2-binary`
 2. In `config/settings.py`, uncomment the PostgreSQL `DATABASES` block
@@ -193,7 +193,7 @@ The `/api/insights/` endpoint (and dashboard) uses **Pandas** to compute:
 
 ---
 
-## 🔒 Security Notes
+## Security Notes
 
 - All views and API endpoints are scoped per user — no data leakage between users
 - CSRF protection enabled on all forms
@@ -203,7 +203,7 @@ The `/api/insights/` endpoint (and dashboard) uses **Pandas** to compute:
 
 ---
 
-## 🐳 Deployment Checklist
+##  Deployment Checklist
 
 - [ ] Set `DEBUG=False` in `.env`
 - [ ] Generate a strong `SECRET_KEY`
